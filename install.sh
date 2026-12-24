@@ -8,30 +8,24 @@ DEST="/usr/local/bin/fnstrap"
 echo "=== FNStrap ${VERSION} Installer ==="
 
 install_deps() {
-  echo "Checking system dependencies (Python 3, PyGObject, GTK 4)..."
-  if command -v python3 >/dev/null 2>&1 && python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Gdk', '4.0')" >/dev/null 2>&1; then
-    echo "OK: Python 3 + PyGObject + GTK 4 already installed."
-    return 0
-  fi
-
-  echo "Installing missing dependencies..."
+  echo "Checking and installing all required system modules..."
   if command -v pacman >/dev/null 2>&1; then
-    sudo pacman -S --needed --noconfirm python python-gobject gtk4
+    sudo pacman -S --needed --noconfirm python python-gobject python-cairo gtk4 gtksourceview5 curl
   elif command -v apt-get >/dev/null 2>&1; then
     sudo apt-get update -qq
-    sudo apt-get install -y python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0
+    sudo apt-get install -y python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-gtksource-5 curl
   elif command -v dnf >/dev/null 2>&1; then
-    sudo dnf install -y python3 python3-gobject gtk4
+    sudo dnf install -y python3 python3-gobject python3-cairo gtk4 gtksourceview5 curl
   elif command -v zypper >/dev/null 2>&1; then
-    sudo zypper install -y python3 python3-gobject gtk4 typelib-1_0-Gtk-4_0
+    sudo zypper install -y python3 python3-gobject python3-cairo gtk4 typelib-1_0-Gtk-4_0 typelib-1_0-GtkSource-5 curl
   elif command -v apk >/dev/null 2>&1; then
-    sudo apk add python3 py3-gobject3 gtk4.0
+    sudo apk add python3 py3-gobject3 py3-cairo gtk4.0 gtksourceview5 curl
   elif command -v xbps-install >/dev/null 2>&1; then
-    sudo xbps-install -Sy python3 python3-gobject gtk4
+    sudo xbps-install -Sy python3 python3-gobject python3-cairo gtk4 gtksourceview5 curl
   elif command -v emerge >/dev/null 2>&1; then
-    sudo emerge dev-lang/python dev-python/pygobject gui-libs/gtk
+    sudo emerge dev-lang/python dev-python/pygobject dev-python/pycairo gui-libs/gtk gui-libs/gtksourceview net-misc/curl
   else
-    echo "Warning: Unknown package manager. Please install python3, PyGObject (gi), and GTK 4 manually."
+    echo "Warning: Unknown package manager. Please install python3, PyGObject (gi), pycairo, GTK 4, and GtkSourceView 5 manually."
   fi
 }
 
