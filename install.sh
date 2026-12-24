@@ -35,7 +35,22 @@ install_deps() {
   fi
 }
 
+cleanup_old() {
+  echo "Removing old FNStrap installations..."
+  rm -f "${HOME}/.local/bin/fnstrap" \
+        "${HOME}/.local/share/fnstrap/fnstrap-portable" \
+        "${HOME}/bin/fnstrap" || true
+  if [ -e "$DEST" ]; then
+    if [ -w "$(dirname "$DEST")" ]; then
+      rm -f "$DEST"
+    else
+      sudo rm -f "$DEST"
+    fi
+  fi
+}
+
 install_deps
+cleanup_old
 
 echo "Downloading FNStrap logo..."
 mkdir -p "${HOME}/.local/share/icons/hicolor/256x256/apps"
@@ -54,6 +69,8 @@ else
   sudo mv "$TMP_FILE" "$DEST"
 fi
 
+hash -r 2>/dev/null || true
+
 echo ""
-echo "Installation complete! FNStrap ${VERSION} installed to ${DEST}"
+echo "Installation complete! Old FNStrap removed and ${VERSION} installed to ${DEST}"
 echo "Run it with: fnstrap"
