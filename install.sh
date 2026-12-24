@@ -37,6 +37,11 @@ install_deps() {
 
 install_deps
 
+echo "Downloading FNStrap logo..."
+mkdir -p "${HOME}/.local/share/icons/hicolor/256x256/apps"
+curl -fsSL "https://raw.githubusercontent.com/funny44b5-a11y/FNStrap/main/assets/fnstrap_logo.png" \
+  -o "${HOME}/.local/share/icons/hicolor/256x256/apps/fnstrap.png" || true
+
 echo "Downloading FNStrap ${VERSION}..."
 TMP_FILE="$(mktemp)"
 trap 'rm -f "$TMP_FILE"' EXIT
